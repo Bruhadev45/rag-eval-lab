@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "JurisGPT 120-query benchmark across 6 categories (per IEEE paper Section III.G)",
+  "description": "JurisGPT 120-query benchmark across 6 categories (per paper draft (selected for IEEE submission, SASIGD 2026), Section III.G)",
   "categories": [
     "company_formation",
     "founder_agreements",

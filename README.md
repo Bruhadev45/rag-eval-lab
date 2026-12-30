@@ -17,7 +17,7 @@ No API keys, no model downloads, no corpus. The analysis is deterministic (seede
 
 ## The setup
 
-[JurisGPT](https://github.com/Bruhadev45/Juris-GPT) is a citation-grounded RAG assistant over 47,867 Indian statutory documents, published as an IEEE paper. Its retrieval was evaluated on a **120-query human-verified benchmark** (Fleiss' κ = 0.81 among annotators) across six legal categories, in seven configurations:
+[JurisGPT](https://github.com/Bruhadev45/Juris-GPT) is a citation-grounded RAG assistant over 47,867 Indian statutory documents. A paper draft describing it was selected for IEEE submission at SASIGD 2026 and is pending IEEE approval; it has not been published by IEEE. Its retrieval was evaluated on a **120-query benchmark** across six legal categories, in seven configurations. Agreement figures previously cited for those queries (Fleiss' κ = 0.81 among annotators) are not reproducible from the data released in this repository:
 
 | Configuration | Recall@5 | Precision@5 | MRR | nDCG@5 |
 |---|---|---|---|---|
@@ -28,6 +28,8 @@ No API keys, no model downloads, no corpus. The analysis is deterministic (seede
 | Dense MiniLM + cross-encoder | 0.4417 | 0.6167 | 0.7583 | 0.4032 |
 | Dense MiniLM (full corpus) | 0.6792 | 0.9067 | 0.9333 | 0.6771 |
 | Dense InLegalBERT | 0.4833 | 0.8883 | 0.8982 | 0.7800 |
+
+These figures are recomputed from the committed per-query records in `data/runs/` and copied from `results/TABLES.md` / `results/results.json`. Hybrid BM25 + lexical (RRF) Recall@5 **0.8417** and MRR **0.9531** match `data/runs/hybrid_bm25.json` (config `hybrid_bm25`, "BM25 + lexical fused via weighted Reciprocal Rank Fusion", timestamp `2026-07-07T15:17:28.209149+00:00`, 120 queries). The other six rows match the aggregates in `data/runs/baseline_lexical.json` (`2026-07-07T15:17:07.792031+00:00`), `data/runs/hybrid_bm25_rerank.json` (`2026-07-07T15:22:22.293751+00:00`), `data/runs/dense_minilm.json` (`2026-07-07T15:22:36.590517+00:00`), `data/runs/dense_minilm_rerank.json` (`2026-07-07T15:24:27.307507+00:00`), `data/runs/dense_minilm_full.json` (`2026-07-08T04:52:27.314856+00:00`), and `data/runs/dense_inlegalbert.json` (`2026-07-08T05:06:28.754748+00:00`). [Juris-GPT's README](https://github.com/Bruhadev45/Juris-GPT) reports hybrid Recall@5 68.33% and MRR 0.938. Those figures differ from this table. This repository reports the July 2026 run files shipped here. Juris-GPT's README describes measurement against an indexed corpus of 47,606 documents, while this README describes 47,867 Indian statutory documents.
 
 This repository ships the raw per-query records for all seven runs (`data/runs/`, 7 × 120 rows), a wider 204-query re-run of five of them (`data/runs-ext204/`), and the analysis that turns them into claims.
 
